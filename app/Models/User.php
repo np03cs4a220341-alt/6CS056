@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -19,18 +18,13 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /**
-     * @return HasMany<Course, $this>
+     * Get the courses owned by this user.
      */
     public function courses(): HasMany
     {
         return $this->hasMany(Course::class);
     }
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [

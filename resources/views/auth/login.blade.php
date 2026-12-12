@@ -1,17 +1,41 @@
-<x-layouts.app title="Log In">
-    <section class="auth-card">
-        <h1>Log In</h1>
-        <p>Sign in to manage courses and students.</p>
+<x-layouts.app title="Login">
+    <h1>Login</h1>
 
-        <form action="{{ route('login.store') }}" method="POST">
-            @csrf
-            <x-form-input name="email" label="Email" type="email" autocomplete="email" required autofocus />
-            <x-form-input name="password" label="Password" type="password" autocomplete="current-password" required />
+    <form action="{{ url('/login') }}" method="POST">
+        @csrf
 
-            <div class="actions">
-                <button type="submit" class="btn">Log In</button>
-                <a href="{{ route('register') }}" class="link">Create an account</a>
-            </div>
-        </form>
-    </section>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ old('email') }}"
+                required
+            >
+            @error('email')
+                <p class="error">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+            >
+            @error('password')
+                <p class="error">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>
+        Don't have an account?
+        <a href="{{ url('/register') }}">Register here</a>
+    </p>
 </x-layouts.app>

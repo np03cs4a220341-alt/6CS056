@@ -1,19 +1,65 @@
 <x-layouts.app title="Register">
-    <section class="auth-card">
-        <h1>Register</h1>
-        <p>Create a staff account. New accounts receive the standard user role.</p>
+    <h1>Register</h1>
 
-        <form action="{{ route('register.store') }}" method="POST">
-            @csrf
-            <x-form-input name="name" label="Name" autocomplete="name" required autofocus />
-            <x-form-input name="email" label="Email" type="email" autocomplete="email" required />
-            <x-form-input name="password" label="Password" type="password" autocomplete="new-password" required />
-            <x-form-input name="password_confirmation" label="Confirm Password" type="password" autocomplete="new-password" required />
+    <form action="{{ url('/register') }}" method="POST">
+        @csrf
 
-            <div class="actions">
-                <button type="submit" class="btn">Register</button>
-                <a href="{{ route('login') }}" class="link">Already registered?</a>
-            </div>
-        </form>
-    </section>
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="{{ old('name') }}"
+                required
+            >
+            @error('name')
+                <p class="error">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ old('email') }}"
+                required
+            >
+            @error('email')
+                <p class="error">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                required
+            >
+            @error('password')
+                <p class="error">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label for="password_confirmation">Confirm Password</label>
+            <input
+                type="password"
+                id="password_confirmation"
+                name="password_confirmation"
+                required
+            >
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="{{ url('/login') }}">Login here</a>
+    </p>
 </x-layouts.app>

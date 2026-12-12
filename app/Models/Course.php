@@ -2,16 +2,11 @@
 
 namespace App\Models;
 
-use Database\Factories\CourseFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Course extends Model
 {
-    /** @use HasFactory<CourseFactory> */
-    use HasFactory;
-
     protected $fillable = [
         'name',
         'description',
@@ -21,23 +16,16 @@ class Course extends Model
         'is_active',
     ];
 
+    protected $casts = [
+        'fee' => 'decimal:2',
+        'is_active' => 'boolean',
+    ];
+
     /**
-     * @return BelongsTo<User, $this>
+     * Get the user who owns this course.
      */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'duration' => 'integer',
-            'fee' => 'decimal:2',
-            'is_active' => 'boolean',
-        ];
     }
 }

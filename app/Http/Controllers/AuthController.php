@@ -3,68 +3,74 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Rules\Password;
-use Illuminate\View\View;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    public function showLogin(): View
+    // Display the login page
+    public function showLogin()
     {
         return view('auth.login');
     }
 
-    public function login(Request $request): RedirectResponse
+    // Handle login form submission
+    public function login(Request $request)
     {
         $credentials = $request->validate([
             'email' => ['required', 'email'],
-            'password' => ['required', 'string'],
+            'password' => ['required'],
         ]);
 
-        if (! Auth::attempt($credentials)) {
-            return back()
-                ->withErrors(['email' => 'The provided credentials do not match our records.'])
-                ->onlyInput('email');
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+
+            return redirect()->intended('/courses');
         }
 
-        $request->session()->regenerate();
-
-        return redirect()->intended(route('courses.index'));
+        return back()->withErrors([
+            'email' => 'The provided credentials do not match our records.',
+        ])->onlyInput('email');
     }
 
-    public function showRegister(): View
+    // Display the registration page
+    public function showRegister()
     {
         return view('auth.register');
     }
 
-    public function register(Request $request): RedirectResponse
+    // Handle registration form submission
+    public function register(Request $request)
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'confirmed', Password::min(8)],
+            'password' => ['required', 'confirmed', 'min:8'],
         ]);
 
         $user = User::create([
-            ...$validated,
-            'role' => 'user',
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
         ]);
 
         Auth::login($user);
+
         $request->session()->regenerate();
 
-        return to_route('courses.index')
-            ->with('success', 'Your account was created successfully!');
+        return redirect('/courses');
     }
 
-    public function logout(Request $request): RedirectResponse
+    // Handle logout
+    public function logout(Request $request)
     {
         Auth::logout();
+
         $request->session()->invalidate();
+
         $request->session()->regenerateToken();
 
-        return to_route('home');
+        return redirect('/login');
     }
 }

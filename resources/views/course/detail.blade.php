@@ -1,27 +1,49 @@
+
 <x-layouts.app title="Course Details">
+
     <h1>Course Details</h1>
 
-    <dl class="details">
-        <dt>ID</dt>
-        <dd>{{ $course->id }}</dd>
-        <dt>Name</dt>
-        <dd>{{ $course->name }}</dd>
-        <dt>Owner</dt>
-        <dd>{{ $course->user->name }}</dd>
-        <dt>Description</dt>
-        <dd>{{ $course->description ?: 'Not provided' }}</dd>
-        <dt>Duration</dt>
-        <dd>{{ $course->duration }} weeks</dd>
-        <dt>Fee (NPR)</dt>
-        <dd>{{ $course->currency }} {{ number_format((float) $course->fee, 2) }}</dd>
-        <dt>Difficulty</dt>
-        <dd>{{ $course->difficulty }}</dd>
-        <dt>Active</dt>
-        <dd>{{ $course->is_active ? 'Yes' : 'No' }}</dd>
-    </dl>
+    <p>
+        <strong>ID:</strong>
+        {{ $course->id }}
+    </p>
 
-    <div class="actions">
-        <a href="{{ route('courses.edit', $course) }}" class="btn">Edit Course</a>
-        <a href="{{ route('courses.index') }}" class="link">Back to Courses</a>
-    </div>
+    <p>
+        <strong>Name:</strong>
+        {{ $course->name }}
+    </p>
+
+    <p>
+        <strong>Description:</strong>
+        {{ $course->description }}
+    </p>
+
+    <p>
+        <strong>Duration:</strong>
+        {{ $course->duration }} weeks
+    </p>
+
+    <p>
+        <strong>Fee:</strong>
+        {{ $course->fee }}
+    </p>
+
+    <p>
+        <strong>Difficulty:</strong>
+        {{ $course->difficulty }}
+    </p>
+
+    <p>
+        <strong>Active:</strong>
+        {{ $course->is_active ? 'Yes' : 'No' }}
+    </p>
+
+    <a href="{{ route('courses.edit', $course) }}" class="btn">
+        Edit Course
+    </a>
+
+    <a href="{{ route('courses.index') }}">
+        Back to Courses
+    </a>
+
 </x-layouts.app>

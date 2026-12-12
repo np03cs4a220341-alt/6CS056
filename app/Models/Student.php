@@ -2,16 +2,11 @@
 
 namespace App\Models;
 
-use Database\Factories\StudentFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
 {
-    /** @use HasFactory<StudentFactory> */
-    use HasFactory;
-
     protected $fillable = [
         'name',
         'email',
@@ -20,9 +15,6 @@ class Student extends Model
         'date_of_birth',
     ];
 
-    /**
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -32,8 +24,6 @@ class Student extends Model
 
     protected function age(): Attribute
     {
-        return Attribute::get(
-            fn (): ?int => $this->date_of_birth?->age,
-        );
+        return Attribute::get(fn () => $this->date_of_birth?->age);
     }
 }
